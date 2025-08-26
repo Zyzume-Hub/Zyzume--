@@ -1,0 +1,127 @@
+-- ⚠ Warning GUI + Next Menu (Grow a Garden)
+local TeleportService = game:GetService("TeleportService")
+local Players = game:GetService("Players")
+
+-- ScreenGui setup
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ResetOnSpawn = false
+
+-- First Frame (Warning)
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 400, 0, 220)
+Frame.Position = UDim2.new(0.5, -200, 0.5, -110)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.BorderSizePixel = 0
+Frame.Parent = ScreenGui
+Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 8)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -20, 0, 30)
+Title.Position = UDim2.new(0, 10, 0, 10)
+Title.BackgroundTransparency = 1
+Title.Text = "⚠ Turn off all on Delta settings ⚠"
+Title.TextColor3 = Color3.fromRGB(220, 50, 50)
+Title.TextScaled = true
+Title.Font = Enum.Font.SourceSansBold
+Title.Parent = Frame
+
+local Text = Instance.new("TextLabel")
+Text.Size = UDim2.new(1, -20, 0, 100)
+Text.Position = UDim2.new(0, 10, 0, 50)
+Text.BackgroundTransparency = 1
+Text.Text = "1. Disable Anti-AFK\n2. Disable Verify Teleport\n3. Disable Anti-Scam\n\n☑ After disabling, press OK to continue."
+Text.TextColor3 = Color3.fromRGB(255, 255, 255)
+Text.TextSize = 20
+Text.TextXAlignment = Enum.TextXAlignment.Left
+Text.TextYAlignment = Enum.TextYAlignment.Top
+Text.Font = Enum.Font.SourceSans
+Text.Parent = Frame
+
+local Button = Instance.new("TextButton")
+Button.Size = UDim2.new(0.5, 0, 0, 40)
+Button.Position = UDim2.new(0.25, 0, 1, -50)
+Button.BackgroundColor3 = Color3.fromRGB(60, 200, 100)
+Button.Text = "Okay"
+Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button.Font = Enum.Font.SourceSansBold
+Button.TextSize = 22
+Button.Parent = Frame
+Instance.new("UICorner", Button).CornerRadius = UDim.new(0, 8)
+
+-- Second GUI (menu after okay)
+local function CreateMenu()
+    local Menu = Instance.new("Frame")
+    Menu.Size = UDim2.new(0, 300, 0, 200)
+    Menu.Position = UDim2.new(0.5, -150, 0.5, -100)
+    Menu.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    Menu.Parent = ScreenGui
+    Instance.new("UICorner", Menu).CornerRadius = UDim.new(0, 8)
+
+    local Title2 = Instance.new("TextLabel")
+    Title2.Size = UDim2.new(1, -20, 0, 30)
+    Title2.Position = UDim2.new(0, 10, 0, 10)
+    Title2.BackgroundTransparency = 1
+    Title2.Text = "Turn off all on delta settings"
+    Title2.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Title2.TextScaled = true
+    Title2.Font = Enum.Font.SourceSansBold
+    Title2.Parent = Menu
+
+    -- Function para gumawa ng toggle button
+    local function CreateToggleButton(textOn, textOff, position)
+        local Btn = Instance.new("TextButton")
+        Btn.Size = UDim2.new(1, -20, 0, 40)
+        Btn.Position = position
+        Btn.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+        Btn.Text = textOn
+        Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        Btn.Font = Enum.Font.SourceSansBold
+        Btn.TextSize = 20
+        Btn.Parent = Menu
+        Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 6)
+
+        local state = true
+        Btn.MouseButton1Click:Connect(function()
+            state = not state
+            if state then
+                Btn.Text = textOn
+                Btn.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            else
+                Btn.Text = textOff
+                Btn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            end
+        end)
+        return Btn
+    end
+
+    -- Gift Grabber toggle
+    CreateToggleButton("Gift Grabber: ON", "Gift Grabber: OFF", UDim2.new(0, 10, 0, 50))
+
+    -- Auto Accept toggle
+    CreateToggleButton("Auto Accept: ON", "Auto Accept: OFF", UDim2.new(0, 10, 0, 100))
+
+    -- Find Rich Server button
+    local FindBtn = Instance.new("TextButton")
+    FindBtn.Size = UDim2.new(1, -20, 0, 40)
+    FindBtn.Position = UDim2.new(0, 10, 0, 150)
+    FindBtn.BackgroundColor3 = Color3.fromRGB(50, 100, 200)
+    FindBtn.Text = "🔄 Find Rich Server"
+    FindBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    FindBtn.Font = Enum.Font.SourceSansBold
+    FindBtn.TextSize = 20
+    FindBtn.Parent = Menu
+    Instance.new("UICorner", FindBtn).CornerRadius = UDim.new(0, 6)
+
+    FindBtn.MouseButton1Click:Connect(function()
+        local placeId = game.PlaceId
+        TeleportService:Teleport(placeId, Players.LocalPlayer)
+    end)
+end
+
+-- Okay button action
+Button.MouseButton1Click:Connect(function()
+    Frame:Destroy()
+    CreateMenu()
+end)
